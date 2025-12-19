@@ -30,8 +30,9 @@ if(isset($_SESSION['dniadmin']))  {
         <form method="POST" action="../formularios/form_editarUsu.php" style="display:inline;">
             <input type="hidden" name="idUsuario" value="<?php echo $userId; ?>">
             <button type="submit" class="btn btn-success btn-lg mb-2">Editar usuario</button>
+            
         </form>
-        
+        <a class="btn btn-success btn-lg mb-2 " href=" admin_donantes.php"  role="button">donantes</a>
   
 </section>
 

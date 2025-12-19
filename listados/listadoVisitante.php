@@ -53,7 +53,17 @@ $result=mysqli_query($conex,$sql);
                      <td><?=$fila['cantidad_de_piezas']; ?></td>
                      <td><?=$fila['clasificacion']; ?></td>
                      <td><?=$fila['nombre'] . ' ' . $fila['apellido']; ?></td>
-                     
+                       <td>
+                                <?php 
+                              if(isset($fila['archivoimagen']) && !empty($fila['archivoimagen']) && file_exists('../imagenes/'.$fila['archivoimagen'])){
+                                   echo "<img src='../imagenes/".$fila['archivoimagen']."' alt='Imagen de pieza' class='img-thumbnail' style='max-width: 100px; height: auto;'>";
+                                } else {
+                                    echo "<div class='text-center text-muted p-2'>
+                                            <small>📷 Sin imagen</small>
+                                        </div>";
+                                }
+                                ?>
+                            </td>
                      <td>
                          
                          <div class="d-sm-inline-block">

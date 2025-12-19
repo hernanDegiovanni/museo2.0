@@ -6,12 +6,7 @@ session_start();
  include('../header.php');
  include_once('../head.php');
 
-
-
  $id = $_POST["id"];
-
-
-
 
  // Primero, obtenemos la información de la tabla `pieza`
  $sql_pieza = "SELECT * FROM pieza WHERE idPieza = $id";
@@ -70,23 +65,16 @@ session_start();
                             INNER JOIN donante ON donante.idDonante = pieza.Donante_idDonante 
                             WHERE pieza.idPieza = ?");
 
-// Enlazar el parámetro $id como un entero
-$stmt->bind_param("i", $id);  // "i" significa entero (int)
-
-// Ejecutar la consulta
+$stmt->bind_param("i", $id);
 $stmt->execute();
-
-// Obtener el resultado
 $result_donante = $stmt->get_result();
 
-// Verificar si la consulta devuelve resultados
 if ($result_donante && mysqli_num_rows($result_donante) > 0) {
-$donante = mysqli_fetch_array($result_donante);
+    $donante = mysqli_fetch_array($result_donante);
 } else {
-die("Error en la consulta de donate: ");
+    die("Error en la consulta de donate: ");
 }
     
- 
  ?>
 <html lang="es">
 <head>
@@ -100,17 +88,15 @@ die("Error en la consulta de donate: ");
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 0;
-         
         }
 
         .container {
-
-        width: 80%;
-        margin: 30px auto;
-        background-color:rgba(255, 255, 255, 0.31);
-        padding: 20px;
-        border-radius: 8px;
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            margin: 30px auto;
+            background-color:rgba(255, 255, 255, 0.31);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
 
         .header {
@@ -123,7 +109,6 @@ die("Error en la consulta de donate: ");
             color: #333;
         }
 
-       
         .info-section {
             flex: 1;
             margin-bottom: 20px;
@@ -135,7 +120,6 @@ die("Error en la consulta de donate: ");
         }
 
         .info-section p {
-            
             font-size: 1.1em;
             color:rgba(14, 17, 17, 0.87);
             line-height: 1.6;
@@ -148,13 +132,13 @@ die("Error en la consulta de donate: ");
         }
 
         .details span {
-           
             font-weight: bold;
         }
+        
         .div{
-            display: flex;                /* Usamos flexbox para organizar los divs horizontalmente */
-            justify-content: space-between; /* Distribuye los divs con espacio entre ellos */
-            gap: 20px;                    /* Establece el espacio entre los divs */
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
         }
     </style>
 </head>
@@ -173,6 +157,7 @@ die("Error en la consulta de donate: ");
         <p><span>N° De inventario:</span> <?=$pieza['num_inventario'];?></p>
         <p><span>Estado De conservacion:</span> <?=$pieza['estado_conservacion'];?></p>
         <p><span>Fecha De Ingreso:</span> <?=$pieza['fecha_ingreso'];?></p>
+        <p><span>Fecha De Carga al sistema:</span> <?=$pieza['fechaCarga'];?></p>
         <p><span>Cantidad:</span> <?=$pieza['cantidad_de_piezas'];?></p>
         <p><span>Observacion:</span> <?=$pieza['observacion'];?></p>
         <p><span>Clasificación:</span> <?=$pieza['clasificacion'];?></p>
@@ -239,19 +224,18 @@ die("Error en la consulta de donate: ");
 
         <?php endif; ?>
 
-                     <div class="info-section details ">
-                        <?php 
-                        if (!empty($pieza['archivoimagen']) && file_exists('../imagenes/' . $pieza['archivoimagen'])) {
-                            echo "<img src='../imagenes/".$pieza['archivoimagen']."' 
-                                alt='Imagen de la pieza'
-                                class='img-fluid img-thumbnail'
-                                style='max-width: 300px; height: auto;'>";
-                        } else {
-                            echo "<p class='text-muted'>📷 Sin imagen disponible</p>";
-                        }
-                        ?>      
-
-                </div>   
+        <div class="info-section details ">
+            <?php 
+            if (!empty($pieza['archivoimagen']) && file_exists('../imagenes/' . $pieza['archivoimagen'])) {
+                echo "<img src='../imagenes/".$pieza['archivoimagen']."' 
+                    alt='Imagen de la pieza'
+                    class='img-fluid img-thumbnail'
+                    style='max-width: 300px; height: auto;'>";
+            } else {
+                echo "<p class='text-muted'>📷 Sin imagen disponible</p>";
+            }
+            ?>      
+        </div>   
           
   </div>
   </div>
@@ -260,12 +244,18 @@ die("Error en la consulta de donate: ");
         <h3>Datos Del Donante</h3>
         <p><span>nombre y apellido:</span> <?=$donante['nombre'] . ' ' . $donante['apellido']; ?></p>
         <p><span>Fecha:</span> <?php  if(!empty(trim($donante['fecha']))){ echo $donante['fecha'];}else{ echo "(si el donante es anonimo no se registra la fecha )";} ?></p>
-        
-    </div>
-    <div class="text-center">
-        <a class="btn btn-success btn-lg mb-2 " href="../listados/piezasList.php"  role="button">volver</a>
     </div>
     
+    <div class="text-center">
+          
+        <a class="btn btn-success btn-lg mb-2 " href="../listados/piezasList.php"  role="button">Volver</a>
+    </div>
+       <form action="generar_pdf_pieza.php" method="POST" style="display: inline;">
+            <input type="hidden" name="id" value="<?=$id?>">
+            <button type="submit" class="btn btn-danger btn-lg mb-2">
+                <i class="bi bi-file-pdf"></i> Generar PDF
+            </button>
+        </form>
 </div>
    <?php
      include('../footer.php');

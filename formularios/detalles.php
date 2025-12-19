@@ -238,6 +238,19 @@ die("Error en la consulta de donate: ");
 
         <?php endif; ?>
 
+             <div class="info-section details ">
+            <?php 
+            if (!empty($pieza['archivoimagen']) && file_exists('../imagenes/' . $pieza['archivoimagen'])) {
+                echo "<img src='../imagenes/".$pieza['archivoimagen']."' 
+                    alt='Imagen de la pieza'
+                    class='img-fluid img-thumbnail'
+                    style='max-width: 300px; height: auto;'>";
+            } else {
+                echo "<p class='text-muted'>📷 Sin imagen disponible</p>";
+            }
+            ?>      
+        </div> 
+
     </div>
   </div>
     
