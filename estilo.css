@@ -1,0 +1,358 @@
+
+* {
+	margin: 0;
+	padding: 0;
+}
+body{
+    background-color: #d6d6d67e;
+    
+}
+.carousel-inner img {
+
+    width: 100%;
+    height: 600px; /* Ajusta la altura según lo que necesites */
+    object-fit: cover; /* Esto asegurará que la imagen cubra el área sin distorsionarse */
+  }
+.nav{
+    background-color:#20881746;
+}
+.a{
+	
+	display: block;
+	text-decoration: none;
+	padding: 0.5em 1em;
+}
+
+.a:hover{
+	background-color: #f0efeda6;
+	
+	border-radius: 4px;
+}
+.cartas{
+   background: rgba(231, 188, 108, 0.735) ;
+}
+
+.listado{
+  
+    width: 90%;
+    margin: 30px auto;
+    background-color:#2088170e;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgb(0, 0, 0);
+    }
+
+#carousel img{
+    width: 100%;
+    height: 100%;
+}
+
+footer {
+ 
+    height: 20%;
+    width: 100%;
+    text-align: center;
+    line-height: 50px;
+    letter-spacing: 2px;
+   
+}
+
+footer h2 {
+    padding: 10px 0;
+}
+
+
+footer img {
+   width: 10%;
+   transition: transform 0.2s ease;
+   padding: 10px;
+}
+footer img:hover {
+    transform: scale(1.5);
+  }
+
+element.style {
+    margin-top: 1em;
+}
+.row {
+    display: -ms-flexbox;
+    display: flex
+;
+    -ms-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -15px;
+    margin-left: -15px;
+}
+.main-green {
+    background: rgb(255,0,0);
+background: linear-gradient(0deg,#2088175c 51%, rgba(252,254,253,0) 100%);
+}
+
+---------
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+div {
+    display: block;
+    unicode-bidi: isolate;
+}
+body {
+    font-family: Open Sans, sans-serif !important;
+}
+html {
+    font-family: Open Sans;
+    line-height: 1.15;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+    -ms-overflow-style: scrollbar;
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0);
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+-------------------
+.tres-columnas-new .contact-container .contact-form form textarea {
+    float: left;
+    width: 100%;
+    margin: 0px 0px 20px 0px;
+    padding: 10px 20px;
+    background: #999915;
+    font-size: 16px;
+    font-family: 'Open Sans', Arial, serif;
+    border: white solid 1.5px;
+    border-radius: 13px;
+    color: white;
+}
+
+
+  
+.coloF{
+    background-color:#20881746;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.384);
+}
+.titulo {
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+  }
+
+  .titulo2{
+    font-family: "DM Serif Display", serif;
+    font-weight: 400;
+    font-style: normal;
+    color: #ffffff;
+  }
+
+.letraeventos {
+    font-family: "DM Serif Display", serif;
+    font-weight: 400;
+    font-style: normal;
+    color: black;
+    text-align: center;
+    background-color: rgba(214, 214, 209, 0.61);
+  }
+
+.ingresar{
+    background-color: rgba(255, 255, 255, 0.658);
+  }
+
+.contenedor {
+    width: 100%;
+    height: 200px;
+}
+
+.p{
+  text-size-adjust: 15px;
+}
+
+.tarjetas{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    
+}
+
+.box{
+    position: relative;
+    margin: 10px;
+    width: 300px;
+    height: 200px;
+    text-align: center;
+    border-radius: 20px
+}
+
+.face{
+    position: absolute;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    transition: all 1s;
+    color: #f3f3f3;
+    text-align: center;
+    border-radius: 20px;
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.5);
+}
+
+.front{
+    box-shadow: 5px 5px 20px rgba(0, 0, 0, 0.5);
+    transform: perspective(600px) rotateY(0deg);
+
+}
+
+.front h1{
+    color: #fff;
+    padding: 30px;
+    margin-top: 100px;
+    text-align: center;
+    font-size: 20px;
+    background: rgba(27, 27, 27, 0.596);
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+}
+
+.uno{
+    background: url("imagenes/zoologia.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+}
+.dos{
+    background: url("imagenes/Paleontologia.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+}
+.tres{
+    background: url("imagenes/Osteologia.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    }
+    
+.cuatro{
+
+    background: url("imagenes/Oología.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+}
+.cinco{
+
+    background: url("imagenes/Ictiologia.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+}
+.seis{
+
+    background: url("imagenes/Geologia.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    
+}
+
+.siete{
+
+  background: url("imagenes/Botanica.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  
+}
+
+.ocho{
+
+  background: url("imagenes/Arqueologia.png");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  
+}
+
+.back{
+    background: rgba(220, 181, 108, 0.735);
+    color: rgba(8, 8, 8, 0.952);
+    transform: perspective(600px) rotateY(180deg) ;
+    text-align: center;
+    border-radius: 20px;
+    
+
+}
+.back p{
+    color: var(--color-letra-back-tarjeta);
+    padding: 15px;
+    margin-top: 0px;
+    justify-content: center;
+    text-align: center;
+    font-size: 13px;
+    font-family: var(--tipo-letra-tarjeta);
+    background: rgba(27, 27, 27, 0.596);
+    
+} 
+
+.box:hover .front{
+    transform: perspective(600px) rotateY(180deg);
+}
+.box:hover .back{
+    transform: perspective(600px) rotateY(360deg);
+}
+:root{
+    --tipo-letra-tarjeta: 'Lato', sans-serif;
+    --color-fondo-back-tarjeta: #111;
+    --color-letra-back-tarjeta: #fff;
+}
+@media (max-width:480px ){
+    .tarjetas{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        
+    }
+}
+  
+.imagen:hover {-webkit-transform: rotate(360deg);transform: rotate(360deg);}
+.na{
+    background: rgb(32,136,23);
+background: linear-gradient(153deg, rgba(32, 136, 23, 0.434) 15%, rgba(252,254,253,0) 100%);
+}
+i {
+    font-size: 40px; /* Aumenta el tamaño de los iconos */
+    transition: transform 0.3s ease, background-color 0.3s ease; /* Animaciones suaves */
+    padding: 10px;
+    border-radius: 50%; /* Para hacer que los iconos tengan forma circular */
+  }
+  
+  /* Estilo al pasar el mouse por encima */
+  .facebook:hover {
+    background-color: #007bff; /* Color de fondo al pasar el mouse */
+    transform: rotate(360deg); /* Girar los iconos */
+  }
+
+  .whatsapp:hover {
+    background-color: #4fc655; 
+    transform: rotate(360deg); 
+  }
+
+  .instagram:hover {
+    background-color: #d76574; 
+    transform: rotate(360deg); 
+  }
+  
+  .twitter:hover {
+    background-color: #9fa0a1; 
+    transform: rotate(360deg); 
+  }

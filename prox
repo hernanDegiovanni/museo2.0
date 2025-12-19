@@ -1,0 +1,908 @@
+1. Agregar un campo de estado para los registros
+En tus tablas, agrega un campo adicional que indique si el registro ha sido "borrado" o no. Este campo puede ser un campo booleano o un campo de fecha (por ejemplo, deleted_at). Si el campo tiene un valor (por ejemplo, una fecha o TRUE), significa que el registro está marcado como eliminado.
+
+Ejemplo de una tabla de usuarios:
+
+CREATE TABLE users (
+    id INT PRIMARY KEY,
+    name VARCHAR(255),
+    email VARCHAR(255),}  deleted_at TIMESTAMP NULL
+);
+
+2. Modificar las consultas para incluir los registros borrados
+En las consultas que recuperan datos de la base de datos, debes filtrar los registros que no han sido borrados. Esto se hace verificando que el campo deleted_at sea NULL o FALSE.
+
+Ejemplo de una consulta para obtener los usuarios no eliminados:
+SELECT * FROM users WHERE deleted_at IS NULL;
+3. Implementar la opción de ver registros borrados
+Crea una funcionalidad en tu proyecto que permita al usuario ver los registros borrados. Podrías crear una opción de "Ver registros eliminados" en la interfaz de usuario. Para esto, puedes mostrar los registros donde deleted_at no sea NULL.
+
+Ejemplo de una consulta para obtener los usuarios eliminados:
+SELECT * FROM users WHERE deleted_at IS NOT NULL;
+4. Implementar la opción de recuperar registros borrados
+Para recuperar un registro borrado, puedes permitir que el usuario lo "desborrado". Esto se puede hacer eliminando el valor de deleted_at, de modo que el registro vuelva a estar activo en la base de datos.
+
+Ejemplo de una consulta para restaurar un usuario borrado:
+UPDATE users SET deleted_at = NULL WHERE id = ?;
+Esto quitará la marca de "eliminado" y devolverá el registro a su estado activo.
+
+5. Agregar un botón o interfaz para recuperar el registro
+En tu aplicación, debes incluir una opción para que los usuarios puedan recuperar registros eliminados. Podrías agregar un botón en la vista de registros eliminados que haga una solicitud para ejecutar la consulta de recuperación.
+
+Ejemplo de flujo completo en un entorno de aplicación (por ejemplo, con PHP, Django, o Node.js):
+Ver registros borrados:
+
+El usuario hace clic en "Ver registros eliminados".
+La aplicación consulta los registros con deleted_at IS NOT NULL.
+Muestra los registros en la interfaz de usuario.
+Recuperar un registro:
+
+El usuario selecciona un registro para recuperar.
+La aplicación ejecuta una consulta para restaurar el registro (por ejemplo, poniendo deleted_at = NULL).
+Beneficios del "soft delete":
+Seguridad y prevención de pérdidas de datos: No se pierden datos de manera irreversible.
+Auditoría: Puedes llevar un registro de qué usuarios han eliminado registros y cuándo.
+Flexibilidad: Permite restaurar registros fácilmente en caso de que se eliminen por error.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de PDF Avanzado</title>
+    
+    <!-- Librerías necesarias -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.7.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <!-- Font Awesome para iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Bootstrap para estilos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.1.3/css/bootstrap.min.css">
+    
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f7fa;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-size: 3rem;
+        }
+        
+        .form-section {
+            margin-bottom: 30px;
+        }
+        
+        h2 {
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e9ecef;
+        }
+        
+        .table-container {
+            margin-bottom: 30px;
+            overflow-x: auto;
+        }
+        
+        .chart-container {
+            width: 100%;
+            height: 300px;
+            margin-bottom: 30px;
+        }
+        
+        .action-buttons {
+            margin-top: 20px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .action-buttons button {
+            padding: 10px 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .configuracion-pdf {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .product-item {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .producto-eliminado {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+        
+        .preview-pdf {
+            width: 100%;
+            min-height: 500px;
+            border: 1px solid #ddd;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #fff;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .btn-primary {
+            background-color: #3498db;
+            border-color: #3498db;
+        }
+        
+        .btn-success {
+            background-color: #2ecc71;
+            border-color: #2ecc71;
+        }
+        
+        .btn-danger {
+            background-color: #e74c3c;
+            border-color: #e74c3c;
+        }
+        
+        .btn-warning {
+            background-color: #f39c12;
+            border-color: #f39c12;
+            color: #fff;
+        }
+        
+        .btn-info {
+            background-color: #17a2b8;
+            border-color: #17a2b8;
+            color: #fff;
+        }
+        
+        .btn-primary:hover, .btn-success:hover, .btn-danger:hover, .btn-warning:hover, .btn-info:hover {
+            filter: brightness(90%);
+        }
+        
+        .tabla-productos th, .tabla-productos td {
+            vertical-align: middle;
+        }
+        
+        .firma-digital {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ddd;
+        }
+        
+        #firma-canvas {
+            border: 1px solid #ddd;
+            background-color: #fff;
+            border-radius: 4px;
+        }
+        
+        .terminos-condiciones {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-top: 20px;
+        }
+        
+        .navbar-logo {
+            max-height: 40px;
+        }
+        
+        .custom-file-input {
+            cursor: pointer;
+        }
+        
+        .imagen-preview {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+        
+        .image-placeholder {
+            width: 150px;
+            height: 150px;
+            background-color: #e9ecef;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-size: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .loading {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(255, 255, 255, 0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Estilos para la vista previa del PDF */
+        .contenido-pdf {
+            padding: 20px;
+            font-family: 'Arial', sans-serif;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>Generador de PDF Avanzado</h1>
+                <p class="text-muted">Crea reportes profesionales con múltiples opciones</p>
+            </div>
+            <div class="logo">
+                <i class="fas fa-file-pdf"></i>
+            </div>
+        </div>
+        
+        <!-- Configuración del PDF -->
+        <div class="form-section configuracion-pdf">
+            <h2><i class="fas fa-cogs"></i> Configuración del PDF</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="formato-pagina">Formato de Página:</label>
+                        <select id="formato-pagina" class="form-control">
+                            <option value="a4">A4</option>
+                            <option value="letter">Carta</option>
+                            <option value="legal">Legal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="orientacion">Orientación:</label>
+                        <select id="orientacion" class="form-control">
+                            <option value="portrait">Vertical</option>
+                            <option value="landscape">Horizontal</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="tipo-informe">Tipo de Informe:</label>
+                        <select id="tipo-informe" class="form-control">
+                            <option value="factura">Factura</option>
+                            <option value="cotizacion">Cotización</option>
+                            <option value="reporte">Reporte General</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="margen-superior">Margen Superior (mm):</label>
+                        <input type="number" id="margen-superior" class="form-control" value="20">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="incluir-numeracion">Incluir Numeración de Páginas:</label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="incluir-numeracion" checked>
+                            <label class="form-check-label" for="incluir-numeracion">Sí</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="incluir-cabecera">Incluir Cabecera:</label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="incluir-cabecera" checked>
+                            <label class="form-check-label" for="incluir-cabecera">Sí</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="incluir-pie">Incluir Pie de Página:</label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="incluir-pie" checked>
+                            <label class="form-check-label" for="incluir-pie">Sí</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="logo-empresa">Logo de Empresa:</label>
+                        <input type="file" id="logo-empresa" class="form-control" accept="image/*">
+                        <div class="image-placeholder mt-2" id="logo-preview">
+                            <i class="fas fa-image"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="texto-cabecera">Texto de Cabecera:</label>
+                        <input type="text" id="texto-cabecera" class="form-control" value="Reporte Generado Automaticamente">
+                    </div>
+                    <div class="form-group mt-3">
+                        <label for="color-tema">Color del Tema:</label>
+                        <input type="color" id="color-tema" class="form-control form-control-color" value="#3498db">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Información de la Empresa -->
+        <div class="form-section">
+            <h2><i class="fas fa-building"></i> Información de la Empresa</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="nombre-empresa">Nombre de la Empresa:</label>
+                        <input type="text" id="nombre-empresa" class="form-control" value="Mi Empresa S.A.">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="nif-empresa">NIF/CIF:</label>
+                        <input type="text" id="nif-empresa" class="form-control" value="A12345678">
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="direccion-empresa">Dirección:</label>
+                        <input type="text" id="direccion-empresa" class="form-control" value="Calle Principal 123">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="telefono-empresa">Teléfono:</label>
+                        <input type="text" id="telefono-empresa" class="form-control" value="+34 912 345 678">
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="email-empresa">Email:</label>
+                        <input type="email" id="email-empresa" class="form-control" value="contacto@miempresa.com">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="web-empresa">Sitio Web:</label>
+                        <input type="text" id="web-empresa" class="form-control" value="www.miempresa.com">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Información del Cliente -->
+        <div class="form-section">
+            <h2><i class="fas fa-user"></i> Información del Cliente</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="nombre-cliente">Nombre del Cliente:</label>
+                        <input type="text" id="nombre-cliente" class="form-control" value="Juan Pérez González">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="nif-cliente">NIF/DNI:</label>
+                        <input type="text" id="nif-cliente" class="form-control" value="12345678A">
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="direccion-cliente">Dirección:</label>
+                        <input type="text" id="direccion-cliente" class="form-control" value="Avenida Secundaria 456">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="telefono-cliente">Teléfono:</label>
+                        <input type="text" id="telefono-cliente" class="form-control" value="+34 600 123 456">
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="email-cliente">Email:</label>
+                        <input type="email" id="email-cliente" class="form-control" value="juan.perez@example.com">
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="fecha-emision">Fecha de Emisión:</label>
+                        <input type="date" id="fecha-emision" class="form-control">
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Productos y Servicios -->
+        <div class="form-section">
+            <h2><i class="fas fa-shopping-cart"></i> Productos y Servicios</h2>
+            <div class="table-container">
+                <table class="table table-striped tabla-productos">
+                    <thead class="thead-dark">
+                        <tr>
+                            <th>Descripción</th>
+                            <th>Cantidad</th>
+                            <th>Precio Unitario</th>
+                            <th>IVA (%)</th>
+                            <th>Total</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabla-productos-body">
+                        <tr>
+                            <td><input type="text" class="form-control producto-descripcion" value="Laptop HP Pavilion"></td>
+                            <td><input type="number" class="form-control producto-cantidad" value="2" min="1"></td>
+                            <td><input type="number" class="form-control producto-precio" value="899.99" step="0.01" min="0"></td>
+                            <td><input type="number" class="form-control producto-iva" value="21" min="0" max="100"></td>
+                            <td class="producto-total">2,177.98 €</td>
+                            <td>
+                                <button class="btn btn-sm btn-danger eliminar-producto"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="form-control producto-descripcion" value="Monitor 24 pulgadas"></td>
+                            <td><input type="number" class="form-control producto-cantidad" value="1" min="1"></td>
+                            <td><input type="number" class="form-control producto-precio" value="199.99" step="0.01" min="0"></td>
+                            <td><input type="number" class="form-control producto-iva" value="21" min="0" max="100"></td>
+                            <td class="producto-total">241.99 €</td>
+                            <td>
+                                <button class="btn btn-sm btn-danger eliminar-producto"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td><input type="text" class="form-control producto-descripcion" value="Ratón inalámbrico"></td>
+                            <td><input type="number" class="form-control producto-cantidad" value="3" min="1"></td>
+                            <td><input type="number" class="form-control producto-precio" value="24.99" step="0.01" min="0"></td>
+                            <td><input type="number" class="form-control producto-iva" value="21" min="0" max="100"></td>
+                            <td class="producto-total">90.71 €</td>
+                            <td>
+                                <button class="btn btn-sm btn-danger eliminar-producto"><i class="fas fa-trash"></i></button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <button id="agregar-producto" class="btn btn-primary"><i class="fas fa-plus"></i> Añadir Producto</button>
+            </div>
+            
+            <!-- Resumen de totales -->
+            <div class="row mt-4">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="notas-adicionales">Notas adicionales:</label>
+                        <textarea id="notas-adicionales" class="form-control" rows="4">Gracias por su confianza. El pago debe realizarse en los próximos 30 días.</textarea>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card">
+                        <div class="card-header bg-light">
+                            <h5>Resumen</h5>
+                        </div>
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Subtotal:</span>
+                                <span id="subtotal">2,419.96 €</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>IVA Total:</span>
+                                <span id="iva-total">508.19 €</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Descuento:</span>
+                                <div class="input-group" style="width: 150px;">
+                                    <input type="number" id="descuento" class="form-control" value="0" min="0" max="100">
+                                    <span class="input-group-text">%</span>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between">
+                                <h5>Total:</h5>
+                                <h5 id="total-final">2,928.15 €</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Gráfico de Datos -->
+        <div class="form-section">
+            <h2><i class="fas fa-chart-bar"></i> Gráfico de Datos</h2>
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="tipo-grafico">Tipo de Gráfico:</label>
+                        <select id="tipo-grafico" class="form-control">
+                            <option value="bar">Barras</option>
+                            <option value="line">Líneas</option>
+                            <option value="pie">Circular</option>
+                            <option value="radar">Radar</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="incluir-grafico">Incluir Gráfico en PDF:</label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="incluir-grafico" checked>
+                            <label class="form-check-label" for="incluir-grafico">Sí</label>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="form-group">
+                        <label for="titulo-grafico">Título del Gráfico:</label>
+                        <input type="text" id="titulo-grafico" class="form-control" value="Distribución de Productos">
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-3">
+                <div class="col-md-12">
+                    <div class="chart-container">
+                        <canvas id="grafico-productos"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Firma Digital -->
+        <div class="form-section firma-digital">
+            <h2><i class="fas fa-signature"></i> Firma Digital</h2>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="incluir-firma">Incluir Firma en PDF:</label>
+                        <div class="form-check form-switch">
+                            <input class="form-check-input" type="checkbox" id="incluir-firma" checked>
+                            <label class="form-check-label" for="incluir-firma">Sí</label>
+                        </div>
+                    </div>
+                    <div class="form-group mt-3">
+                        <button id="limpiar-firma" class="btn btn-secondary"><i class="fas fa-eraser"></i> Limpiar Firma</button>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <canvas id="firma-canvas" width="400" height="150"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Términos y Condiciones -->
+        <div class="form-section terminos-condiciones">
+            <p><strong>Términos y Condiciones:</strong> Este documento es una representación digital de un contrato legal. La firma digital tiene la misma validez que una firma manuscrita según la legislación vigente.</p>
+        </div>
+        
+        <!-- Botones de Acción -->
+        <div class="action-buttons">
+            <button id="generar-vista-previa" class="btn btn-primary"><i class="fas fa-eye"></i> Vista Previa</button>
+            <button id="generar-pdf" class="btn btn-success"><i class="fas fa-file-pdf"></i> Generar PDF</button>
+            <button id="imprimir-pdf" class="btn btn-info"><i class="fas fa-print"></i> Imprimir</button>
+            <button id="enviar-email" class="btn btn-warning"><i class="fas fa-envelope"></i> Enviar por Email</button>
+            <button id="reset-form" class="btn btn-danger"><i class="fas fa-trash-alt"></i> Resetear Formulario</button>
+        </div>
+        
+        <!-- Vista previa del PDF -->
+        <div class="preview-pdf hidden" id="pdf-preview">
+            <h3 class="text-center mb-4">Vista Previa del PDF</h3>
+            <div class="contenido-pdf" id="contenido-preview"></div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Configurar jsPDF
+        const { jsPDF } = window.jspdf;
+        let firmaCanvas, firmaContext;
+        let logoImage = null;
+        
+        // Establecer la fecha actual por defecto
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const formattedDate = today.toISOString().substr(0, 10);
+            document.getElementById('fecha-emision').value = formattedDate;
+            
+            // Inicializar el canvas de firma
+            inicializarCanvasFirma();
+            
+            // Inicializar el gráfico
+            actualizarGrafico();
+            
+            // Inicializar eventos
+            inicializarEventos();
+            
+            // Calcular totales iniciales
+            calcularTotales();
+        });
+        
+        function inicializarCanvasFirma() {
+            firmaCanvas = document.getElementById('firma-canvas');
+            firmaContext = firmaCanvas.getContext('2d');
+            
+            // Configurar el canvas
+            firmaContext.lineWidth = 2;
+            firmaContext.strokeStyle = '#000000';
+            
+            let dibujando = false;
+            let ultimaPosX = 0;
+            let ultimaPosY = 0;
+            
+            // Eventos para mouse
+            firmaCanvas.addEventListener('mousedown', iniciarDibujo);
+            firmaCanvas.addEventListener('mousemove', dibujar);
+            firmaCanvas.addEventListener('mouseup', finalizarDibujo);
+            firmaCanvas.addEventListener('mouseout', finalizarDibujo);
+            
+            // Eventos para touch (dispositivos móviles)
+            firmaCanvas.addEventListener('touchstart', iniciarDibujoTouch);
+            firmaCanvas.addEventListener('touchmove', dibujarTouch);
+            firmaCanvas.addEventListener('touchend', finalizarDibujoTouch);
+            
+            function iniciarDibujo(e) {
+                dibujando = true;
+                [ultimaPosX, ultimaPosY] = [e.offsetX, e.offsetY];
+            }
+            
+            function dibujar(e) {
+                if (!dibujando) return;
+                
+                firmaContext.beginPath();
+                firmaContext.moveTo(ultimaPosX, ultimaPosY);
+                firmaContext.lineTo(e.offsetX, e.offsetY);
+                firmaContext.stroke();
+                
+                [ultimaPosX, ultimaPosY] = [e.offsetX, e.offsetY];
+            }
+            
+            function finalizarDibujo() {
+                dibujando = false;
+            }
+            
+            function iniciarDibujoTouch(e) {
+                e.preventDefault();
+                const touch = e.touches[0];
+                const rect = firmaCanvas.getBoundingClientRect();
+                const offsetX = touch.clientX - rect.left;
+                const offsetY = touch.clientY - rect.top;
+                
+                dibujando = true;
+                [ultimaPosX, ultimaPosY] = [offsetX, offsetY];
+            }
+            
+            function dibujarTouch(e) {
+                e.preventDefault();
+                if (!dibujando) return;
+                
+                const touch = e.touches[0];
+                const rect = firmaCanvas
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Generar PDF con jQuery</title>
+    <!-- Incluir jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <!-- Incluir jsPDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Contenido a exportar -->
+    <div id="contenido">
+        <h1>Reporte de Usuario</h1>
+        <p>Nombre: <span class="dato" id="nombre">Juan Pérez</span></p>
+        <p>Email: <span class="dato" id="email">juan@example.com</span></p>
+        <p>Fecha: <span class="dato" id="fecha">2023-11-15</span></p>
+        
+        <table border="1" id="tabla-datos">
+            <thead>
+                <tr>
+                    <th>Producto</th>
+                    <th>Cantidad</th>
+                    <th>Precio</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Laptop</td>
+                    <td>2</td>
+                    <td>$1200</td>
+                </tr>
+                <tr>
+                    <td>Mouse</td>
+                    <td>5</td>
+                    <td>$25</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Botón para generar PDF -->
+    <button id="generarPDF">Generar PDF</button>
+
+    <script>
+        // Configurar jsPDF
+        const { jsPDF } = window.jspdf;
+
+        $(document).ready(function() {
+            // Evento del botón
+            $('#generarPDF').click(function() {
+                // Crear instancia de PDF
+                const doc = new jsPDF();
+
+                // Título
+                doc.setFontSize(18);
+                doc.text("Reporte Completo", 20, 20);
+
+                // Datos dinámicos desde HTML
+                const nombre = $('#nombre').text();
+                const email = $('#email').text();
+                const fecha = $('#fecha').text();
+
+                // Cuerpo del PDF
+                doc.setFontSize(12);
+                doc.text(Nombre: ${nombre}, 20, 30);
+                doc.text(Email: ${email}, 20, 40);
+                doc.text(Fecha: ${fecha}, 20, 50);
+
+                // Exportar tabla a PDF
+                doc.autoTable({
+                    html: '#tabla-datos',
+                    startY: 60,
+                    theme: 'grid',
+                    headStyles: { fillColor: [41, 128, 185] }
+                });
+
+                // Guardar PDF
+                doc.save('reporte.pdf');
+            });
+        });
+    </script>
+</body>
+</html>
+
+
+
+
