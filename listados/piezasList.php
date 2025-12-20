@@ -3,11 +3,27 @@
 require_once "retriction.php";
  require_once "../conexion.php";
 
+ $registrosPorPagina = 10;
+
+$pagina = isset($_GET['page']) ? (int)$_GET['page'] : 1;
+if ($pagina < 1) $pagina = 1;
+
+$offset = ($pagina - 1) * $registrosPorPagina;
+
+$sqlTotal = "SELECT COUNT(*) as total FROM pieza";
+$resultTotal = mysqli_query($conex, $sqlTotal);
+$filaTotal = mysqli_fetch_assoc($resultTotal);
+
+$totalRegistros = $filaTotal['total'];
+$totalPaginas = ceil($totalRegistros / $registrosPorPagina);
+
+
 $busqueda = isset($_GET['q']) ? trim($_GET['q']) : '';
 
 $sql = "SELECT pieza.*, donante.nombre, donante.apellido
         FROM pieza
-        INNER JOIN donante ON donante.idDonante = pieza.Donante_idDonante";
+        INNER JOIN donante ON donante.idDonante = pieza.Donante_idDonante
+        LIMIT $registrosPorPagina OFFSET $offset";
 
 
 $result = mysqli_query($conex, $sql);
@@ -23,40 +39,74 @@ $result = mysqli_query($conex, $sql);
       include_once('../head.php');
       include_once('../header.php');
 
-
 if(isset($_SESSION['dniadmin']))  {
+  $userId = $_SESSION['ids'];
   ?>
-<section class="container text-center listado">
-    
+  <div class="container text-center listado">
+        <div class="header">
+            <h1>Sistema de Gestión </h1>
+            <p class="subtitle">Panel de Administración - Museo</p>
+        </div>
+  </div>
+  <section class="container text-center listado">
+        <h2> Gestion de Piezas  </h2>
+        <a class="btn btn-success btn-lg mb-2 " href="piezasList.php"     role="button">Piezas</a>
+        <a class="btn btn-success btn-lg mb-2 " href="../formularios/form_agregar.php"  role="button">Agregar Pieza</a>
+         <a class="btn btn-success btn-lg mb-2 " href="../formularios/eventos.php"  role="button">Cargar Evento</a>
         
-        <h2> Menú del Administrador </h2>
-        <a class="btn btn-success btn-lg mb-2 " href="usuariosList.php"  role="button">usuarios</a>
-        <a class="btn btn-success btn-lg mb-2 " href="piezasList.php"     role="button">piezas</a>
-        <a class="btn btn-success btn-lg mb-2 " href="../formularios/form_agregar.php"  role="button">AGREGAR PIEZA</a>
-        <a class="btn btn-success btn-lg mb-2 " href="../formularios/form_registro.php"  role="button">AGREGAR usuario</a>
-        <a class="btn btn-success btn-lg mb-2 " href="../formularios/eventos.php"  role="button">cargar evento</a>
-   
+  
+</section>
+
+<section class="container text-center listado">
+        
+        <h2> gestion de usuarios</h2>
+        
+       <a class="btn btn-success btn-lg mb-2 " href="usuariosList.php"  role="button">Usuarios</a>
+       <a class="btn btn-success btn-lg mb-2 " href="../formularios/form_registro.php"  role="button">Agregar Usuario</a>
+        <form method="POST" action="../formularios/form_editarUsu.php" style="display:inline;">
+            <input type="hidden" name="idUsuario" value="<?php echo $userId; ?>">
+            <button type="submit" class="btn btn-success btn-lg mb-2">Editar usuario</button>
+            
+        </form>
+         <a class="btn btn-success btn-lg mb-2 " href=" seguimiento_piezas.php"  role="button">Seguimiento</a>
+        <a class="btn btn-success btn-lg mb-2 " href=" admin_donantes.php"  role="button">donantes</a>
+  
 </section>
 
 
 <?php
 }else if(isset($_SESSION['dnige'])){
-
+    $userId = $_SESSION['ids'];
 ?>
+
+<div class="container text-center listado">
+        <div class="header">
+            <h1>Sistema de Gestión </h1>
+            <p class="subtitle">Panel de gerente - Museo</p>
+        </div>
+  </div>
 <section class="container text-center listado">
     
     
         
-        <h2> Menú de Gerente </h2>
+        <h2> Gestion de Piezas </h2>
      
-        <a class="btn btn-success btn-lg mb-2 " href="piezasList.php"     role="button">piezas</a>
+        <a class="btn btn-success btn-lg mb-2 " href="piezasList.php" role="button">Piezas</a>
             
-        <a class="btn btn-success btn-lg mb-2 " href="../formularios/form_agregar.php"     role="button">AGREGAR PIEZA</a>
-        <a class="btn btn-success btn-lg mb-2 " href="../formularios/eventos.php"  role="button">Cargar evento</a>
+        <a class="btn btn-success btn-lg mb-2 " href="../formularios/form_agregar.php"     role="button">Agregar Pieza</a>
         
    
 </section>
-
+<section class="container text-center listado">
+        
+        <h2>usuario</h2>
+        <form method="POST" action="../formularios/form_editarUsu.php" style="display:inline;">
+            <input type="hidden" name="idUsuario" value="<?php echo $userId; ?>">
+            <button type="submit" class="btn btn-success btn-lg mb-2">Editar usuario</button>
+            
+        </form>
+    <a class="btn btn-success btn-lg mb-2 " href="../formularios/eventos.php"  role="button">Cargar Evento</a>
+</section>
 <?php
 
 }
@@ -157,8 +207,29 @@ if(isset($_SESSION['dniadmin']))  {
         </table>
     </div>
 <nav>
-    <ul class="pagination justify-content-center mt-3" id="paginacion"></ul>
+<ul class="pagination justify-content-center mt-3">
+
+    <!-- Anterior -->
+    <li class="page-item <?= ($pagina <= 1) ? 'disabled' : '' ?>">
+        <a class="page-link" href="?page=<?= $pagina - 1 ?>">Anterior</a>
+    </li>
+
+    <?php for ($i = 1; $i <= $totalPaginas; $i++): ?>
+        <li class="page-item <?= ($pagina == $i) ? 'active' : '' ?>">
+            <a class="page-link" href="?page=<?= $i ?>">
+                <?= $i ?>
+            </a>
+        </li>
+    <?php endfor; ?>
+
+    <!-- Siguiente -->
+    <li class="page-item <?= ($pagina >= $totalPaginas) ? 'disabled' : '' ?>">
+        <a class="page-link" href="?page=<?= $pagina + 1 ?>">Siguiente</a>
+    </li>
+
+</ul>
 </nav>
+
     </div>
 	  
     <?php

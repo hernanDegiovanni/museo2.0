@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Servidor: 127.0.0.1
--- Tiempo de generación: 18-02-2025 a las 11:11:23
+-- Tiempo de generación: 20-12-2025 a las 22:25:27
 -- Versión del servidor: 10.4.32-MariaDB
 -- Versión de PHP: 8.2.12
 
@@ -40,7 +40,9 @@ CREATE TABLE `arqueologia` (
 --
 
 INSERT INTO `arqueologia` (`idArqueologia`, `integridad_historica`, `estetica`, `material`, `Pieza_idPieza`) VALUES
-(2, 'prueba de arequeologia 2', 'prueba de arequeologia 2', 'prueba de arequeologia 2', 49);
+(2, 'prueba de arequeologia 2', 'prueba de arequeologia 2', 'prueba de arequeologia 2', 49),
+(3, 'veremos', 'veremos', 'veremos', 74),
+(4, 'veremos', 'veremos', 'veremos', 75);
 
 -- --------------------------------------------------------
 
@@ -66,7 +68,8 @@ CREATE TABLE `botanica` (
 --
 
 INSERT INTO `botanica` (`idBotanica`, `clasificacion`, `reino`, `familia`, `especie`, `orden`, `division`, `clase`, `descripcion`, `Pieza_idPieza`) VALUES
-(3, 'briofitos', 'vegetal', 'prueba de botanica 2', 'prueba de botanica 2', 'prueba de botanica 2', 'prueba de botanica 2', 'prueba de botanica 2', 'prueba de botanica 2', 50);
+(3, 'briofitos', 'vegetal', 'prueba de botanica 2', 'prueba de botanica 2', 'prueba de botanica 2', 'prueba de botanica 2', 'prueba de botanica 2', 'prueba de botanica 2', 50),
+(4, 'fssdfds', 'vegetal', 'sdfdsfdsf', 'dsfdsfdsfsd', 'sdfdsfds', 'sdfdsfdsf', 'sdfsdfdsf', 'sdfdssssssssssssssssssssssssssssssssfsdfdsfs', 76);
 
 -- --------------------------------------------------------
 
@@ -78,22 +81,23 @@ CREATE TABLE `donante` (
   `idDonante` int(11) NOT NULL,
   `nombre` varchar(255) DEFAULT NULL,
   `apellido` varchar(255) DEFAULT NULL,
-  `fecha` date DEFAULT NULL
+  `fecha` date DEFAULT NULL,
+  `deleted` tinyint(1) DEFAULT 0
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Volcado de datos para la tabla `donante`
 --
 
-INSERT INTO `donante` (`idDonante`, `nombre`, `apellido`, `fecha`) VALUES
-(1, 'anonimo', NULL, NULL),
-(2, 'hernan', 'de giovannii', '2024-09-30'),
-(3, 'el facha', 'nestor', '2024-09-24'),
-(4, 'nestor', 'fernandez', '2024-10-08'),
-(5, 'kratos', 'atreus', '2024-10-08'),
-(6, 'kratos', 'atreus', '2024-10-08'),
-(7, 'pueba8', 'pueba8', '2024-10-08'),
-(8, '', '', '0000-00-00');
+INSERT INTO `donante` (`idDonante`, `nombre`, `apellido`, `fecha`, `deleted`) VALUES
+(1, 'anonimo', NULL, NULL, 0),
+(2, 'hernan', 'de giovannii', '2024-09-30', 0),
+(3, 'el facha', 'nestor', '2024-09-24', 0),
+(4, 'nestor', 'fernandez', '2024-10-08', 0),
+(5, 'kratos', 'atreus', '2024-10-08', 0),
+(6, 'kratos', 'atreus', '2024-10-08', 0),
+(7, 'pueba8', 'pueba8', '2024-10-08', 0),
+(8, '', '', '0000-00-00', 0);
 
 -- --------------------------------------------------------
 
@@ -118,7 +122,8 @@ INSERT INTO `evento` (`idEvent`, `texto`, `fecha`, `direccion`, `titulo`, `archi
 (1, 'prueba de evento', '2024-12-17', 'son Lorenzo 1367', 'hola como estas', 'banderaSanCristobal.png'),
 (2, 'hola', '2024-12-17', 'son Lorenzo 1367', 'hola como estas de nuevo', '1.png'),
 (3, 'rdtrdrdyiidrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrr', '2024-12-18', 'son Lorenzo 1367', 'hola como estas', 'banderaSanCristobal.png'),
-(4, 'Lorem ipsum es el texto que se usa habitualmente en diseño gráfico en demostraciones de tipografías o de borradores de diseño para probar el diseño visual antes de insertar el texto final.', '2025-01-10', 'Hirigoyen 9999', 'hernan sos re pesado', 'certificado.jpg');
+(4, 'Lorem ipsum es el texto que se usa habitualmente en diseño gráfico en demostraciones de tipografías o de borradores de diseño para probar el diseño visual antes de insertar el texto final.', '2025-01-10', 'Hirigoyen 9999', 'hernan sos re pesado', 'certificado.jpg'),
+(5, 'rgfdghdfgh', '2025-12-16', 'son Lorenzo 1367', 'hola como estas', 'IMG-20210408-WA0000.jpg');
 
 -- --------------------------------------------------------
 
@@ -138,9 +143,7 @@ CREATE TABLE `geologia` (
 --
 
 INSERT INTO `geologia` (`idGeologia`, `tipo_rocas`, `descripcion`, `Pieza_idPieza`) VALUES
-(5, 'edicio3', 'edicio3', 51),
-(6, '3', 'prueba de geologia 2', 52),
-(8, '5', '5', 61);
+(6, '3', 'prueba de geologia 2', 52);
 
 -- --------------------------------------------------------
 
@@ -211,7 +214,7 @@ CREATE TABLE `paleontologia` (
 --
 
 INSERT INTO `paleontologia` (`idPaleontologia`, `era`, `periodo`, `descripcion`, `Pieza_idPieza`) VALUES
-(3, 'editar2', 'editar2', 'editar2', 46);
+(3, 'editar', 'editar', 'editar', 46);
 
 -- --------------------------------------------------------
 
@@ -224,29 +227,33 @@ CREATE TABLE `pieza` (
   `num_inventario` varchar(255) DEFAULT NULL,
   `estado_conservacion` varchar(255) DEFAULT NULL,
   `fecha_ingreso` date DEFAULT NULL,
+  `fechaCarga` timestamp NOT NULL DEFAULT current_timestamp(),
   `cantidad_de_piezas` varchar(255) DEFAULT NULL,
   `clasificacion` varchar(255) DEFAULT NULL,
   `observacion` varchar(255) DEFAULT NULL,
-  `Donante_idDonante` int(11) DEFAULT NULL
+  `archivoimagen` varchar(50) NOT NULL,
+  `Donante_idDonante` int(11) DEFAULT NULL,
+  `idUsuario` int(11) NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;
 
 --
 -- Volcado de datos para la tabla `pieza`
 --
 
-INSERT INTO `pieza` (`idPieza`, `num_inventario`, `estado_conservacion`, `fecha_ingreso`, `cantidad_de_piezas`, `clasificacion`, `observacion`, `Donante_idDonante`) VALUES
-(46, '32', 'editar2', '2024-10-08', '324', 'paleontologia', 'editar2', 1),
-(48, '1', 'pueba8', '2024-10-08', '5', 'zoologia', 'pueba8', 7),
-(49, '333', 'prueba de arequeologia 2', '2024-10-08', '55', 'arqueologia', 'prueba de arequeologia 2', 1),
-(50, '55', 'prueba de botanica 2', '2024-10-08', '5', 'botanica', 'prueba de botanica 2', 1),
-(51, '6333', 'edicio3', '2024-11-18', '2', 'geologia', 'edicio3', 1),
-(52, '3', 'prueba de geologia 2', '2024-10-08', '5585', 'geologia', 'prueba de geologia 2', 1),
-(60, '9', 'aver que onda', '2024-10-29', '11', 'ictiologia', 'aver que onda', 1),
-(61, '1', 'pueba1', '2024-12-10', '1', 'geologia', '6', 8),
-(62, '1', 'prueba de carga de especie', '2024-12-05', '1', 'ictiologia', 'sera', 1),
-(63, '1', 'prueba de errores', '2024-12-05', '1', 'geologia', 'prueba de errores', 1),
-(64, '23456', 'probando validación de caracteres ', '2024-12-14', '1', 'arqueologia', 'probando validación de caracteres ', 1),
-(65, '12131', 'probando validación de caracteres ', '2024-12-14', '3', 'ictiologia', 'probando validación de caracteres ', 1);
+INSERT INTO `pieza` (`idPieza`, `num_inventario`, `estado_conservacion`, `fecha_ingreso`, `fechaCarga`, `cantidad_de_piezas`, `clasificacion`, `observacion`, `archivoimagen`, `Donante_idDonante`, `idUsuario`) VALUES
+(46, '40', 'arreglado', '2024-10-08', '2025-12-19 13:33:12', '324', 'paleontologia', 'editar2', '40_1766012849.png', 1, 12),
+(48, '1', 'pueba8', '2024-10-08', '2025-12-19 13:33:12', '5', 'zoologia', 'pueba8', '', 7, 12),
+(49, '333', 'prueba de arequeologia 2', '2024-10-08', '2025-12-19 13:33:12', '55', 'arqueologia', 'prueba de arequeologia 2', '', 1, 12),
+(50, '55', 'prueba de botanica 2', '2024-10-08', '2025-12-19 13:33:12', '5', 'botanica', 'prueba de botanica 2', '', 1, 11),
+(52, '3', 'prueba de geologia 2', '2024-10-08', '2025-12-19 13:33:12', '5585', 'geologia', 'prueba de geologia 2', '', 1, 12),
+(60, '9', 'aver que onda', '2024-10-29', '2025-12-19 13:33:12', '11', 'ictiologia', 'aver que onda', '', 1, 11),
+(62, '1', 'prueba de carga de especie', '2024-12-05', '2025-12-19 13:33:12', '1', 'ictiologia', 'sera', '', 1, 12),
+(63, '1', 'prueba de errores', '2024-12-05', '2025-12-19 13:33:12', '1', 'geologia', 'prueba de errores', '', 1, 11),
+(64, '23456', 'probando validación de caracteres ', '2024-12-14', '2025-12-19 13:33:12', '1', 'arqueologia', 'probando validación de caracteres ', '', 1, 12),
+(66, '777', 'B', '2025-02-24', '2025-12-19 13:33:12', '1', 'arqueologia', 'mb', '', 1, 11),
+(74, '1444444', 'veremos', '2025-02-24', '2025-12-19 13:33:12', '1', 'arqueologia', 'veremos', '', 1, 11),
+(75, '33', 'veremos', '2025-12-03', '2025-12-19 13:33:12', '1', 'arqueologia', 'effffff', '33_1766011920.png', 1, 12),
+(76, '45', 'fssdddddd', '2025-12-03', '2025-12-19 17:45:40', '1', 'botanica', 'sdddddddddddfsfdsfdsfdsf', '45_1766166340.jpg', 1, 12);
 
 -- --------------------------------------------------------
 
@@ -270,7 +277,6 @@ CREATE TABLE `usuario` (
 --
 
 INSERT INTO `usuario` (`idUsuario`, `dni`, `nombre`, `apellido`, `email`, `clave`, `fecha_alta`, `tipo_de_usuario`) VALUES
-(8, '45146120', 'hernandez', 'perdomeiyon', 'peeerdomssssssssssso@gmail.con', '$2y$10$zgzkxd.FicoDR0L7ZYbhMu6RTdBvDpzMqb2s0bcAimwGkmPrh3/ue', '2024-12-03', 'administrador'),
 (11, '10000000', 'admin', 'admin', 'admin@gmail.com', '$2y$10$paqnDMYNduhLbjZ/Mnl3B.zvh8NvwK0xJtlRNum4IcxBzQu/QFmuq', '2024-12-14', 'administrador'),
 (12, '20000000', 'gerente', 'a', 'gerente@gimail.com', '$2y$10$Fh1iKBpoWdWR8GWiE9I3SOQi0iduz62Zieaitz5XJIK.9F9pmF4Mi', '2024-12-14', 'gerente');
 
@@ -413,13 +419,13 @@ ALTER TABLE `zoologia`
 -- AUTO_INCREMENT de la tabla `arqueologia`
 --
 ALTER TABLE `arqueologia`
-  MODIFY `idArqueologia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `idArqueologia` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `botanica`
 --
 ALTER TABLE `botanica`
-  MODIFY `idBotanica` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `idBotanica` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 
 --
 -- AUTO_INCREMENT de la tabla `donante`
@@ -431,7 +437,7 @@ ALTER TABLE `donante`
 -- AUTO_INCREMENT de la tabla `evento`
 --
 ALTER TABLE `evento`
-  MODIFY `idEvent` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+  MODIFY `idEvent` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT de la tabla `geologia`
@@ -467,7 +473,7 @@ ALTER TABLE `paleontologia`
 -- AUTO_INCREMENT de la tabla `pieza`
 --
 ALTER TABLE `pieza`
-  MODIFY `idPieza` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=66;
+  MODIFY `idPieza` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=77;
 
 --
 -- AUTO_INCREMENT de la tabla `usuario`

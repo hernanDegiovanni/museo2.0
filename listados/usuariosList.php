@@ -22,17 +22,37 @@ $result=mysqli_query($conex,$sql);
           include_once('../head.php');
           include_once('../header.php');
     ?>
+<div class="container text-center listado">
+        <div class="header">
+            <h1>Sistema de Gestión </h1>
+            <p class="subtitle">Panel de Administración - Museo</p>
+        </div>
+  </div>
   <section class="container text-center listado">
-      
-          
-          <h2> Menú del Administrador </h2>
-          <a class="btn btn-success btn-lg mb-2 " href="usuariosList.php"  role="button">usuarios</a>
-          <a class="btn btn-success btn-lg mb-2 " href="piezasList.php"     role="button">piezas</a>
-          <a class="btn btn-success btn-lg mb-2 " href="../formularios/form_agregar.php"  role="button">AGREGAR PIEZA</a>
-          <a class="btn btn-success btn-lg mb-2 " href="../formularios/form_registro.php"  role="button">AGREGAR usuario</a>
-          <a class="btn btn-success btn-lg mb-2 " href="../formularios/eventos.php"  role="button">cargar evento</a>
-     
-  </section>
+        <h2> Gestion de Piezas  </h2>
+        <a class="btn btn-success btn-lg mb-2 " href="piezasList.php"     role="button">Piezas</a>
+        <a class="btn btn-success btn-lg mb-2 " href="../formularios/form_agregar.php"  role="button">Agregar Pieza</a>
+         <a class="btn btn-success btn-lg mb-2 " href="../formularios/eventos.php"  role="button">Cargar Evento</a>
+        
+  
+</section>
+
+<section class="container text-center listado">
+        
+        <h2> gestion de usuarios</h2>
+        
+       <a class="btn btn-success btn-lg mb-2 " href="usuariosList.php"  role="button">Usuarios</a>
+       <a class="btn btn-success btn-lg mb-2 " href="../formularios/form_registro.php"  role="button">Agregar Usuario</a>
+        <form method="POST" action="../formularios/form_editarUsu.php" style="display:inline;">
+            <input type="hidden" name="idUsuario" value="<?php echo $userId; ?>">
+            <button type="submit" class="btn btn-success btn-lg mb-2">Editar usuario</button>
+            
+        </form>
+         <a class="btn btn-success btn-lg mb-2 " href=" seguimiento_piezas.php"  role="button">Seguimiento</a>
+        <a class="btn btn-success btn-lg mb-2 " href=" admin_donantes.php"  role="button">donantes</a>
+  
+</section>
+
   
 
  

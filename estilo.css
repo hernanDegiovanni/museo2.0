@@ -324,35 +324,36 @@ html {
     }
 }
   
-.imagen:hover {-webkit-transform: rotate(360deg);transform: rotate(360deg);}
 .na{
-    background: rgb(32,136,23);
-background: linear-gradient(153deg, rgba(32, 136, 23, 0.434) 15%, rgba(252,254,253,0) 100%);
+    background: linear-gradient(153deg, rgba(32,136,23,0.434) 15%, rgba(252,254,253,0) 100%);
 }
+
+/* LOS ICONOS */
 i {
-    font-size: 40px; /* Aumenta el tamaño de los iconos */
-    transition: transform 0.3s ease, background-color 0.3s ease; /* Animaciones suaves */
+    font-size: 40px;
     padding: 10px;
-    border-radius: 50%; /* Para hacer que los iconos tengan forma circular */
-  }
-  
-  /* Estilo al pasar el mouse por encima */
-  .facebook:hover {
-    background-color: #007bff; /* Color de fondo al pasar el mouse */
-    transform: rotate(360deg); /* Girar los iconos */
-  }
+    border-radius: 50%;
+    display: inline-block;   
+    transition: transform 0.4s ease, background-color 0.4s ease;
+    cursor: pointer;
+}
 
-  .whatsapp:hover {
-    background-color: #4fc655; 
-    transform: rotate(360deg); 
-  }
+.facebook:hover {
+    background-color: #007bff;
+    transform: rotate(360deg)!important;
+}
 
-  .instagram:hover {
-    background-color: #d76574; 
-    transform: rotate(360deg); 
-  }
-  
-  .twitter:hover {
-    background-color: #9fa0a1; 
-    transform: rotate(360deg); 
-  }
+.whatsapp:hover {
+    background-color: #4fc655;
+    transform: rotate(360deg)!important;
+}
+
+.instagram:hover {
+    background-color: #d76574;
+    transform: rotate(360deg)!important;
+}
+
+.twitter:hover {
+    background-color: #9fa0a1;
+    transform: rotate(360deg)!important;
+}

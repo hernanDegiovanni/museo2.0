@@ -26,7 +26,7 @@ if ($result && mysqli_num_rows($result) > 0) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="node_modules/bootstrap-icons/font/bootstrap-icons.css">
-
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
 </head>
 <body>
  
@@ -59,8 +59,7 @@ if ($result && mysqli_num_rows($result) > 0) {
             
           </li>
           <li class="nav-item"> 
-            <a class="nav-link a"  href="#contacto" >Contactanos</a>
-            
+           <a class="nav-link a" data-bs-toggle="modal" data-bs-target="#contacto" type="button">Contactanos</a>
           </li>
           
           
@@ -131,6 +130,7 @@ if ($result && mysqli_num_rows($result) > 0) {
  
    <?php
      include('formularios/form_ingresar.php');
+     include('contacto.php');
    ?>
       
     
@@ -179,12 +179,13 @@ if ($result && mysqli_num_rows($result) > 0) {
 </div>
 
   </section>
-<nav class="na" style=" margin-bottom: 20px;">
-     <i class="bi bi-facebook facebook" href="#"></i>
-     <i class="bi bi-whatsapp whatsapp" href="#"></i>
-     <i class="bi bi-instagram instagram" href="#"></i>
-     <i class="bi bi-twitter-x twitter" href="#"></i>
+<nav class="na" style="margin-bottom: 20px;">
+     <i class="bi bi-facebook facebook"></i>
+     <i class="bi bi-whatsapp whatsapp"></i>
+     <i class="bi bi-instagram instagram"></i>
+     <i class="bi bi-twitter-x twitter"></i>
 </nav>
+
 
  <section class="text-center">
   <!-- Contenedor principal centrado -->
@@ -223,24 +224,13 @@ if ($result && mysqli_num_rows($result) > 0) {
    ?>
 <footer id="contacto">
   <div class="row main-green" >
-  <div class="tres-columnas-new row">
-  
+  <div class="tres-columnas-new row"> 
   <div class="text-center">
     <div class="data-container" >
-      <!-- COMPLETAR CON LOS DATOS CORRESPONDIENTES "<H3>" PARA TITULO, "<P>" PARA INFORMACION Y "<BR>" EN CASO DE QUE SE QUIERA UN SALTO DE LINEA-->
-      <h2>CONTACTO</h2>
-      <form action="" style="max-width: 500px; margin: 0 auto;">
-          <div class="mb-3">
-            <label for="exampleFormControlInput1" class="form-label"><b>Email</b></label>
-            <input type="email" class="form-control" id="exampleFormControlInput1" placeholder="name@example.com">
-          </div>
-          <div class="mb-3">
-            <label for="exampleFormControlTextarea1" class="form-label"><b>Escribe tu mensaje</b></label>
-            <textarea class="form-control" id="exampleFormControlTextarea1" rows="3"></textarea>
-          </div>
-      </form>
-      <p> <b>Dirección  </b>- Hipólito Yrigoyen  800 - </p>
-      <p> <b>telefono: </b> 3408-626262</p>
+      
+      <h2>museo de ciencias naturales</h2>
+     
+      <p> <b>desarrollado por: </b> hernan de giovanni y nestor fernandez</p>
       <p><b>San Cristóbal - Santa Fe - Argentina </b> </p>
     </div>
     
